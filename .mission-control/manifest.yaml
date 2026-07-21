@@ -1,0 +1,77 @@
+version: 1
+name: superpowers
+tagline: Biblioteka kompozowalnych "skilli" wymuszających zdyscyplinowany workflow dla agentów kodujących AI.
+description: |-
+  Superpowers to biblioteka skilli (plików SKILL.md z metadanymi YAML i instrukcjami) instalowana jako plugin dla Claude Code oraz — poprzez dedykowane mosty integracyjne — dla OpenAI Codex i OpenCode.ai. Zamiast od razu pisać kod, agent korzystający z Superpowers najpierw doprecyzowuje wymagania metodą sokratejską (brainstorming), tworzy dokument projektowy, dzieli pracę na drobne zadania (writing-plans), a następnie realizuje je w cyklu red-green-refactor TDD, korzystając z subagentów do implementacji i code review. Całość wymusza dyscyplinę procesu: systematyczne debugowanie, weryfikację przed uznaniem zadania za ukończone, pracę na izolowanych git worktree oraz ustandaryzowane zamykanie gałęzi rozwojowych.
+
+  Repozytorium nie jest klasyczną aplikacją — nie zawiera package.json ani buildu; jego sercem jest katalog `skills/` z ok. 20 skillami pogrupowanymi tematycznie (testowanie, debugowanie, kolaboracja, meta) oraz katalog `.claude/` z dodatkowymi skillami, komendami slash (`/superpowers:brainstorm`, `/write-plan`, `/execute-plan`) i subagentem code-reviewera. Repozytorium jest jednocześnie oficjalnym Claude Code plugin marketplace (`.claude-plugin/marketplace.json` + `plugin.json`), a integracje z Codex i OpenCode są zaimplementowane jako osobne mosty (`.codex/`, `.opencode/plugin/superpowers.js`) korzystające ze wspólnego modułu Node.js `lib/skills-core.js` do wykrywania i rozwiązywania priorytetów skilli.
+
+  Projekt jest aktywnie rozwijany (wersja 3.6.2, świeże pliki planowania z listopada 2025, testy integracyjne dla OpenCode), publikowany na licencji MIT i wspierany finansowo przez GitHub Sponsors. Filozofia projektu opiera się na TDD, podejściu systematycznym zamiast ad-hoc, redukcji złożoności oraz zasadzie "dowód zamiast deklaracji" przy weryfikacji ukończonych zadań.
+features:
+  - name: Brainstorming / doprecyzowanie specyfikacji
+    description: Skill sokratejsko dopytuje o wymagania przed rozpoczęciem kodowania i zapisuje dokument projektowy w porcjach do akceptacji.
+    status: done
+  - name: Writing plans
+    description: Rozbija zaakceptowany projekt na 2-5 minutowe zadania z dokładnymi ścieżkami plików, kodem i krokami weryfikacji.
+    status: done
+  - name: Subagent-driven development / executing-plans
+    description: Wykonuje plan przez dedykowane subagenty per zadanie (tryb szybkiej iteracji) lub partiami z checkpointami dla człowieka.
+    status: done
+  - name: Test-Driven Development (RED-GREEN-REFACTOR)
+    description: Wymusza pisanie failing testu przed implementacją, usuwa kod napisany przed testami, promuje TDD i YAGNI/DRY.
+    status: done
+  - name: Systematic debugging & verification
+    description: Skille do 4-fazowego debugowania, root-cause tracing, defense-in-depth i weryfikacji przed zgłoszeniem ukończenia zadania.
+    status: done
+  - name: Code review workflow
+    description: Skille requesting-code-review / receiving-code-review oraz dedykowany subagent code-reviewer oceniający zmiany względem planu.
+    status: done
+  - name: Git worktrees & finishing branches
+    description: Izolowane środowiska pracy na osobnych branchach oraz ustandaryzowane kończenie pracy (merge/PR/keep/discard).
+    status: done
+  - name: Integracja z Claude Code (plugin marketplace)
+    description: Pełna integracja jako plugin instalowalny przez /plugin marketplace add + /plugin install, z hookiem SessionStart.
+    status: done
+  - name: Integracja z OpenAI Codex
+    description: Bootstrap i CLI (.codex/superpowers-codex) do wyszukiwania i ładowania skilli w Codex, opisane w docs/README.codex.md.
+    status: done
+  - name: Integracja z OpenCode.ai
+    description: Plugin JS (use_skill/find_skills, hooki chat.message i session.compacted) z automatycznymi testami integracyjnymi w tests/opencode/.
+    status: done
+  - name: Skill-creator i mcp-builder
+    description: Dodatkowe narzędzia w .claude/skills do tworzenia nowych skilli oraz budowy serwerów MCP (Python/Node).
+    status: done
+  - name: Webapp testing skill
+    description: Skill z przykładami automatyzacji testów aplikacji webowych (Python, console logging, element discovery).
+    status: done
+stack:
+  languages:
+    - Markdown
+    - JavaScript (Node.js, ESM)
+    - Python
+    - Bash/Shell
+    - DOT (graphviz)
+  frameworks:
+    - Claude Code Plugin API
+    - OpenCode.ai Plugin API
+  infra:
+    - Git / git worktrees
+    - GitHub (marketplace, sponsorship, issues)
+    - Hooki procesu (SessionStart, chat.message, session.compacted)
+links: {}
+status: active
+tags:
+  - ai-agents
+  - claude-code
+  - skills
+  - tdd
+  - developer-workflow
+  - llm-tooling
+  - codex
+  - opencode
+  - plugin
+  - code-review
+ai:
+  generated_at: 2026-07-21T01:16:53.652Z
+  source_commit: 2933d9bbd7fecf51f141598ee62a342716566b0b
+locked: []
